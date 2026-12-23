@@ -159,7 +159,7 @@ const isConfigured = () =>
   );
 
 
-const appBaseUrl =
+const appBaseUrl = () =>
   window.location.origin +
   window.location.pathname
     .replace(
