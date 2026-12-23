@@ -1,0 +1,17 @@
+# Fichiers de sauvegarde et temporaires
+*.backup.*
+*.bak
+*.before-navigation.*
+app.backup.js
+app.before-navigation.js
+index.backup.html
+`
+{
+
+# OS & Editeurs
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

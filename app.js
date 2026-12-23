@@ -149,11 +149,291 @@ function setup(){el.innerHTML=`<section class="public-shell"><div class="auth-ca
 };</pre></div></section>`}
 function landing(){
   removeCyberBot();
-  document.title=appState.club_name||"Cyber Club";
-  let desc=appState.club_description==="Apprends. Pratique. Capture le flag."?"Apprenez. Pratiquez. Capturez le drapeau.":(appState.club_description||"Apprenez. Pratiquez. Capturez le drapeau.");
-  el.innerHTML=`<section class="public-shell landing-shell"><div class="public-card landing-card"><header class="landing-head"><div class="brand">${brandLogo()}<div><strong>${esc(appState.club_name||"Cyber Club University")}</strong><small>${esc(appState.club_tagline||"Plateforme de cybersécurité")}</small></div></div><button class="btn ghost" id="loginTop">Espace membre</button></header><div class="landing-hero"><div class="landing-copy"><span class="badge purple">🛡️ CLUB UNIVERSITAIRE DE CYBERSÉCURITÉ</span><h1>${esc(desc)}</h1><p>Une plateforme privée pour apprendre, s'entraîner, travailler en équipe et participer aux compétitions CTF du club.</p><div class="actions landing-actions"><button class="btn primary" id="loginB">Se connecter</button>${appState.registrations_open?`<button class="btn secondary" id="regB">J'ai une invitation</button>`:`<span class="badge yellow">Inscriptions temporairement fermées</span>`}</div><div class="trust-row"><span>🔐 Accès contrôlé</span><span>🎓 Progression pédagogique</span><span>🏆 Compétitions CTF</span></div></div><div class="landing-panel"><div class="feature-card"><span>📚</span><div><strong>Apprentissage</strong><small>Cours, leçons et quiz</small></div></div><div class="feature-card"><span>🧪</span><div><strong>Entraînement</strong><small>Défis, indices et points</small></div></div><div class="feature-card"><span>👥</span><div><strong>Équipes</strong><small>Collaboration entre membres</small></div></div><div class="feature-card"><span>🚩</span><div><strong>CTF hebdomadaires</strong><small>Événements et saisons</small></div></div><div class="feature-card"><span>🏆</span><div><strong>Progression</strong><small>XP, badges et classements</small></div></div><div class="feature-card"><span>👁️</span><div><strong>Suivi pédagogique</strong><small>Encadrement par les formateurs</small></div></div></div></div><div class="join-strip"><div><span class="step-no">1</span><strong>Recevez l'invitation</strong><small>L'administrateur partage le QR code.</small></div><div><span class="step-no">2</span><strong>Scannez le QR</strong><small>L'inscription s'ouvre automatiquement.</small></div><div><span class="step-no">3</span><strong>Confirmez l'e-mail</strong><small>Validez votre adresse e-mail.</small></div><div><span class="step-no">4</span><strong>Attendez la validation</strong><small>L'administrateur active votre compte.</small></div></div></div></section>`;
-  loginB.onclick=()=>auth("login");loginTop.onclick=()=>auth("login");
-  if(document.getElementById("regB"))regB.onclick=()=>auth("register");
+  document.title = appState.club_name || "Cyber Club";
+
+  const clubName = appState.club_name || "CYBSEC ENI";
+  const tagline = appState.club_tagline || "Plateforme de cybersécurité";
+  const desc = appState.club_description === "Apprends. Pratique. Capture le flag."
+    ? "Apprenez. Pratiquez. Progressez."
+    : (appState.club_description || "Apprenez. Pratiquez. Progressez.");
+
+  el.innerHTML = `
+    <section class="public-shell landing-v3">
+      <div class="landing-v3-bg"></div>
+
+      <div class="landing-v3-container">
+
+        <header class="landing-v3-header">
+          <div class="brand">
+            ${brandLogo()}
+            <div>
+              <strong>${esc(clubName)}</strong>
+              <small>${esc(tagline)}</small>
+            </div>
+          </div>
+
+          <nav class="landing-nav">
+            <span>Le club</span>
+            <span>Formation</span>
+            <span>CTF</span>
+            <span>Communauté</span>
+          </nav>
+
+          <button class="btn landing-login" id="loginTop">
+            Espace membre
+          </button>
+        </header>
+
+        <main>
+
+          <section class="landing-v3-hero">
+
+            <div class="landing-v3-copy">
+
+              <div class="landing-kicker">
+                <span class="kicker-line"></span>
+                CYBERSÉCURITÉ · ENI FIANARANTSOA
+              </div>
+
+              <h1>
+                La cybersécurité
+                <span>se pratique.</span>
+              </h1>
+
+              <p class="landing-description">
+                ${esc(desc)}
+                Une plateforme dédiée à l'apprentissage technique,
+                à l'entraînement et aux compétitions du club.
+              </p>
+
+              <div class="landing-v3-actions">
+                <button class="btn landing-primary" id="loginB">
+                  Accéder à la plateforme
+                  <span>→</span>
+                </button>
+
+                ${
+                  appState.registrations_open
+                    ? `
+                      <button class="btn landing-secondary" id="regB">
+                        Rejoindre le club
+                      </button>
+                    `
+                    : `
+                      <span class="landing-closed">
+                        Inscriptions temporairement fermées
+                      </span>
+                    `
+                }
+              </div>
+
+              <div class="landing-meta">
+                <div>
+                  <strong>01</strong>
+                  <span>Apprendre</span>
+                </div>
+
+                <div>
+                  <strong>02</strong>
+                  <span>Pratiquer</span>
+                </div>
+
+                <div>
+                  <strong>03</strong>
+                  <span>Compétition</span>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="landing-terminal">
+
+              <div class="terminal-window">
+
+                <div class="terminal-top">
+                  <div class="terminal-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                  <span>cybsec@eni:~</span>
+
+                  <span class="terminal-status">
+                    ONLINE
+                  </span>
+                </div>
+
+                <div class="terminal-body">
+
+                  <div class="terminal-line">
+                    <span class="terminal-prompt">$</span>
+                    <span>whoami</span>
+                  </div>
+
+                  <div class="terminal-output">
+                    CYBSEC ENI
+                  </div>
+
+                  <div class="terminal-line">
+                    <span class="terminal-prompt">$</span>
+                    <span>cat club.txt</span>
+                  </div>
+
+                  <div class="terminal-output muted-output">
+                    Cybersecurity Student Community
+                  </div>
+
+                  <div class="terminal-line">
+                    <span class="terminal-prompt">$</span>
+                    <span>ls activities/</span>
+                  </div>
+
+                  <div class="terminal-files">
+                    <span>training</span>
+                    <span>ctf</span>
+                    <span>workshops</span>
+                    <span>research</span>
+                  </div>
+
+                  <div class="terminal-line terminal-last">
+                    <span class="terminal-prompt">$</span>
+                    <span class="cursor"></span>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="terminal-caption">
+                <span>ENI · Fianarantsoa</span>
+                <span>CYBSEC</span>
+              </div>
+
+            </div>
+
+          </section>
+
+
+          <section class="landing-section">
+
+            <div class="section-heading">
+              <div>
+                <span class="section-label">LE CLUB</span>
+                <h2>Apprendre au-delà de la théorie.</h2>
+              </div>
+
+              <p>
+                Des activités orientées pratique pour développer
+                des compétences en réseau, systèmes et cybersécurité.
+              </p>
+            </div>
+
+
+            <div class="landing-feature-grid">
+
+              <article class="landing-feature">
+                <span class="feature-number">01</span>
+                <h3>Formation</h3>
+                <p>
+                  Cours, ressources et exercices pour construire
+                  progressivement des bases solides.
+                </p>
+                <span class="feature-arrow">↗</span>
+              </article>
+
+              <article class="landing-feature">
+                <span class="feature-number">02</span>
+                <h3>Entraînement</h3>
+                <p>
+                  Challenges techniques pour appliquer les notions
+                  dans des environnements contrôlés.
+                </p>
+                <span class="feature-arrow">↗</span>
+              </article>
+
+              <article class="landing-feature">
+                <span class="feature-number">03</span>
+                <h3>CTF</h3>
+                <p>
+                  Compétitions et challenges autour du web,
+                  de la cryptographie, du forensic et plus encore.
+                </p>
+                <span class="feature-arrow">↗</span>
+              </article>
+
+              <article class="landing-feature">
+                <span class="feature-number">04</span>
+                <h3>Communauté</h3>
+                <p>
+                  Travail en équipe, partage de connaissances
+                  et activités entre étudiants.
+                </p>
+                <span class="feature-arrow">↗</span>
+              </article>
+
+            </div>
+
+          </section>
+
+
+          <section class="landing-join">
+
+            <div>
+              <span class="section-label">ACCÈS MEMBRE</span>
+              <h2>Une plateforme réservée à la communauté.</h2>
+              <p>
+                L'accès se fait sur invitation afin de conserver
+                un espace de travail adapté aux membres du club.
+              </p>
+            </div>
+
+            <div class="landing-join-steps">
+
+              <div>
+                <span>01</span>
+                <strong>Invitation</strong>
+                <small>Recevez votre invitation individuelle.</small>
+              </div>
+
+              <div>
+                <span>02</span>
+                <strong>Inscription</strong>
+                <small>Créez votre compte avec le code reçu.</small>
+              </div>
+
+              <div>
+                <span>03</span>
+                <strong>Validation</strong>
+                <small>Votre compte est vérifié par le club.</small>
+              </div>
+
+            </div>
+
+          </section>
+
+        </main>
+
+
+        <footer class="landing-v3-footer">
+          <div>
+            <strong>${esc(clubName)}</strong>
+            <span>École Nationale d'Informatique · Fianarantsoa</span>
+          </div>
+
+          <span>Plateforme de cybersécurité</span>
+        </footer>
+
+      </div>
+    </section>
+  `;
+
+  loginB.onclick = () => auth("login");
+  loginTop.onclick = () => auth("login");
+
+  if(document.getElementById("regB")){
+    regB.onclick = () => auth("register");
+  }
 }
 async function auth(mode){
   el.innerHTML=`<section class="public-shell"><div class="auth-card"><div class="brand">${brandLogo()}<div><strong>${esc(appState.club_name||"Cyber Club")}</strong><small>Espace réservé aux membres</small></div></div><div class="tabs"><button id="tl" class="tab ${mode==="login"?"active":""}">Connexion</button><button id="tr" class="tab ${mode==="register"?"active":""}">Inscription</button></div><div id="ab"></div><button class="btn ghost wide mt" id="homeB">← Retour à l'accueil</button></div></section>`;

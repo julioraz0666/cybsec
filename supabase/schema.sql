@@ -33,7 +33,7 @@ create table if not exists public.challenges(
 );
 create table if not exists private.challenge_secrets(challenge_id uuid primary key references public.challenges(id) on delete cascade,flag text not null);
 create table if not exists public.challenge_files(id uuid primary key default gen_random_uuid(),challenge_id uuid not null references public.challenges(id) on delete cascade,original_name text not null,storage_path text not null,created_at timestamptz default now());
-create table if not exists public.writeups(id uuid primary key default gen_random_uuid(),challenge_id uuid unique not null references public.challenges(id) on delete cascade,title text not null,content text not null,published boolean not null default true,unlock_after timestamptz);
+create table if not exists public.writeups(id uuid primary key default gen_random_uuid(),challenge_id uuid unique not null references public.challenges(id) on delete cascade,title text not null,content text not null,published boolean not null default true,unlock_after timestamptz,created_at timestamptz not null default now());
 
 create table if not exists public.seasons(id uuid primary key default gen_random_uuid(),title text not null,starts_at timestamptz not null,ends_at timestamptz not null,is_active boolean not null default false,created_at timestamptz default now());
 create table if not exists public.ctf_events(id uuid primary key default gen_random_uuid(),season_id uuid references public.seasons(id) on delete set null,title text not null,description text,starts_at timestamptz not null,ends_at timestamptz not null,is_open boolean not null default false,team_mode boolean not null default false,created_by uuid references public.profiles(id),created_at timestamptz default now());
